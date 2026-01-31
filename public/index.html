@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mishra Trading - Premium Crypto & Stock Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <!-- Parallax Background Layers -->
+    <div class="parallax-bg">
+        <div class="parallax-layer layer-1"></div>
+        <div class="parallax-layer layer-2"></div>
+        <div class="parallax-layer layer-3"></div>
+    </div>
+
+    <!-- Floating Elements -->
+    <div class="floating-elements">
+        <div class="floating-coin coin-btc"><i class="fab fa-bitcoin"></i></div>
+        <div class="floating-coin coin-eth"><i class="fab fa-ethereum"></i></div>
+        <div class="floating-coin coin-dollar"><i class="fas fa-dollar-sign"></i></div>
+        <div class="floating-coin coin-rupee"><i class="fas fa-rupee-sign"></i></div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span class="logo-text">Mishra<span class="highlight">Trading</span></span>
+            </div>
+            <nav class="main-nav">
+                <a href="#markets" class="nav-link">Markets</a>
+                <a href="#metals" class="nav-link">Metals</a>
+                <a href="#charts" class="nav-link">Charts</a>
+                <a href="#airdrops" class="nav-link">Airdrops</a>
+            </nav>
+            <div class="header-time">
+                <span id="current-time"></span>
+                <span class="time-zone">IST</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Affiliate Marketing Section -->
+        <section class="affiliate-section" id="affiliates">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-handshake"></i>
+                    Start Trading with Our Partners
+                </h2>
+                <div class="affiliate-grid">
+                    <!-- Angel One Card -->
+                    <div class="affiliate-card">
+                        <div class="card-inner">
+                            <div class="card-front angel-one">
+                                <div class="card-logo">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <h3>Angel One</h3>
+                                <p>India's Leading Stock Broker</p>
+                                <div class="card-badge">Stock Trading</div>
+                            </div>
+                            <div class="card-back angel-one-back">
+                                <h4>Why Angel One?</h4>
+                                <ul>
+                                    <li><i class="fas fa-check"></i> Zero Brokerage on Delivery</li>
+                                    <li><i class="fas fa-check"></i> Free Demat Account</li>
+                                    <li><i class="fas fa-check"></i> Award-Winning App</li>
+                                    <li><i class="fas fa-check"></i> Expert Research</li>
+                                </ul>
+                                <a href="#" class="affiliate-cta" data-tracking="angelone-mishra">
+                                    Open Free Account <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sun Crypto Card -->
+                    <div class="affiliate-card">
+                        <div class="card-inner">
+                            <div class="card-front sun-crypto">
+                                <div class="card-logo">
+                                    <i class="fas fa-sun"></i>
+                                </div>
+                                <h3>Sun Crypto</h3>
+                                <p>India's Trusted Crypto Exchange</p>
+                                <div class="card-badge">Indian Crypto</div>
+                            </div>
+                            <div class="card-back sun-crypto-back">
+                                <h4>Why Sun Crypto?</h4>
+                                <ul>
+                                    <li><i class="fas fa-check"></i> INR Trading Pairs</li>
+                                    <li><i class="fas fa-check"></i> UPI/Bank Deposits</li>
+                                    <li><i class="fas fa-check"></i> Low Trading Fees</li>
+                                    <li><i class="fas fa-check"></i> 24/7 Support</li>
+                                </ul>
+                                <a href="#" class="affiliate-cta" data-tracking="suncrypto-mishra">
+                                    Start Trading <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Binance Card -->
+                    <div class="affiliate-card">
+                        <div class="card-inner">
+                            <div class="card-front binance">
+                                <div class="card-logo">
+                                    <i class="fab fa-bitcoin"></i>
+                                </div>
+                                <h3>Binance</h3>
+                                <p>World's Largest Crypto Exchange</p>
+                                <div class="card-badge">Global Crypto</div>
+                            </div>
+                            <div class="card-back binance-back">
+                                <h4>Why Binance?</h4>
+                                <ul>
+                                    <li><i class="fas fa-check"></i> 350+ Cryptocurrencies</li>
+                                    <li><i class="fas fa-check"></i> Lowest Trading Fees</li>
+                                    <li><i class="fas fa-check"></i> Advanced Trading Tools</li>
+                                    <li><i class="fas fa-check"></i> Earn & Stake</li>
+                                </ul>
+                                <a href="#" class="affiliate-cta" data-tracking="binance-mishra">
+                                    Join Now <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Crypto Ticker -->
+        <section class="ticker-section">
+            <div class="ticker-wrapper">
+                <div class="ticker-track" id="crypto-ticker">
+                    <!-- Ticker items will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Dual Market Dashboard -->
+        <section class="markets-section" id="markets">
+            <div class="container">
+                <div class="markets-grid">
+                    <!-- Indian Stock Market -->
+                    <div class="market-panel indian-market">
+                        <div class="panel-header">
+                            <h2><i class="fas fa-flag"></i> Indian Stock Market</h2>
+                            <div class="market-status" id="indian-market-status">
+                                <span class="status-dot"></span>
+                                <span class="status-text">Market Closed</span>
+                            </div>
+                        </div>
+                        <div class="panel-body">
+                            <div class="index-card" id="nifty-card">
+                                <div class="index-header">
+                                    <span class="index-name">NIFTY 50</span>
+                                    <span class="index-badge nse">NSE</span>
+                                </div>
+                                <div class="index-price" id="nifty-price">22,456.80</div>
+                                <div class="index-change positive" id="nifty-change">
+                                    <i class="fas fa-caret-up"></i>
+                                    <span>+125.30 (+0.56%)</span>
+                                </div>
+                                <div class="index-meta">
+                                    <span><i class="fas fa-chart-area"></i> Vol: 15.2Cr</span>
+                                </div>
+                            </div>
+
+                            <div class="index-card" id="sensex-card">
+                                <div class="index-header">
+                                    <span class="index-name">SENSEX</span>
+                                    <span class="index-badge bse">BSE</span>
+                                </div>
+                                <div class="index-price" id="sensex-price">73,876.54</div>
+                                <div class="index-change positive" id="sensex-change">
+                                    <i class="fas fa-caret-up"></i>
+                                    <span>+412.65 (+0.56%)</span>
+                                </div>
+                                <div class="index-meta">
+                                    <span><i class="fas fa-chart-area"></i> Vol: 8.7Cr</span>
+                                </div>
+                            </div>
+
+                            <div class="index-card" id="banknifty-card">
+                                <div class="index-header">
+                                    <span class="index-name">BANK NIFTY</span>
+                                    <span class="index-badge nse">NSE</span>
+                                </div>
+                                <div class="index-price" id="banknifty-price">48,234.15</div>
+                                <div class="index-change negative" id="banknifty-change">
+                                    <i class="fas fa-caret-down"></i>
+                                    <span>-156.40 (-0.32%)</span>
+                                </div>
+                                <div class="index-meta">
+                                    <span><i class="fas fa-chart-area"></i> Vol: 12.4Cr</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="panel-footer">
+                            <span class="last-updated">Last updated: <span id="indian-update-time">--:--:--</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Global Crypto Market -->
+                    <div class="market-panel crypto-market">
+                        <div class="panel-header">
+                            <h2><i class="fab fa-bitcoin"></i> Crypto Market</h2>
+                            <div class="market-status live">
+                                <span class="status-dot"></span>
+                                <span class="status-text">24/7 Live</span>
+                            </div>
+                        </div>
+                        <div class="panel-body">
+                            <div class="crypto-card" id="btc-card">
+                                <div class="crypto-icon btc">
+                                    <i class="fab fa-bitcoin"></i>
+                                </div>
+                                <div class="crypto-info">
+                                    <div class="crypto-header">
+                                        <span class="crypto-name">Bitcoin</span>
+                                        <span class="crypto-symbol">BTC</span>
+                                    </div>
+                                    <div class="crypto-price" id="btc-price">$67,234.56</div>
+                                    <div class="crypto-change positive" id="btc-change">
+                                        <i class="fas fa-caret-up"></i>
+                                        <span>+2.34%</span>
+                                    </div>
+                                </div>
+                                <div class="crypto-meta">
+                                    <div class="meta-item">
+                                        <span class="meta-label">MCap</span>
+                                        <span class="meta-value">$1.32T</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span class="meta-label">24h Vol</span>
+                                        <span class="meta-value">$28.5B</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="crypto-card" id="eth-card">
+                                <div class="crypto-icon eth">
+                                    <i class="fab fa-ethereum"></i>
+                                </div>
+                                <div class="crypto-info">
+                                    <div class="crypto-header">
+                                        <span class="crypto-name">Ethereum</span>
+                                        <span class="crypto-symbol">ETH</span>
+                                    </div>
+                                    <div class="crypto-price" id="eth-price">$3,456.78</div>
+                                    <div class="crypto-change positive" id="eth-change">
+                                        <i class="fas fa-caret-up"></i>
+                                        <span>+1.87%</span>
+                                    </div>
+                                </div>
+                                <div class="crypto-meta">
+                                    <div class="meta-item">
+                                        <span class="meta-label">MCap</span>
+                                        <span class="meta-value">$415B</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span class="meta-label">24h Vol</span>
+                                        <span class="meta-value">$12.3B</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="crypto-card" id="sol-card">
+                                <div class="crypto-icon sol">
+                                    <i class="fas fa-sun"></i>
+                                </div>
+                                <div class="crypto-info">
+                                    <div class="crypto-header">
+                                        <span class="crypto-name">Solana</span>
+                                        <span class="crypto-symbol">SOL</span>
+                                    </div>
+                                    <div class="crypto-price" id="sol-price">$178.45</div>
+                                    <div class="crypto-change negative" id="sol-change">
+                                        <i class="fas fa-caret-down"></i>
+                                        <span>-0.92%</span>
+                                    </div>
+                                </div>
+                                <div class="crypto-meta">
+                                    <div class="meta-item">
+                                        <span class="meta-label">MCap</span>
+                                        <span class="meta-value">$78.2B</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span class="meta-label">24h Vol</span>
+                                        <span class="meta-value">$3.1B</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="panel-footer">
+                            <span class="last-updated">Last updated: <span id="crypto-update-time">--:--:--</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Precious Metals Section -->
+        <section class="metals-section" id="metals">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-coins"></i>
+                    Precious Metals
+                </h2>
+                <div class="metals-grid">
+                    <!-- Gold Card -->
+                    <div class="metal-card gold-card">
+                        <div class="metal-header">
+                            <div class="metal-icon gold">
+                                <i class="fas fa-coins"></i>
+                            </div>
+                            <div class="metal-title">
+                                <h3>Gold (24K)</h3>
+                                <span class="mcx-badge">MCX</span>
+                            </div>
+                            <button class="refresh-btn" id="refresh-gold">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                        <div class="metal-prices">
+                            <div class="price-row">
+                                <span class="unit">Per 10g</span>
+                                <span class="price" id="gold-10g">₹72,450</span>
+                                <span class="change positive" id="gold-10g-change">+₹320 (+0.44%)</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="unit">Per 1kg</span>
+                                <span class="price" id="gold-1kg">₹72,45,000</span>
+                                <span class="change positive" id="gold-1kg-change">+₹32,000</span>
+                            </div>
+                        </div>
+                        <div class="metal-trend">
+                            <div class="trend-indicator positive">
+                                <i class="fas fa-arrow-trend-up"></i>
+                                <span>Bullish Trend</span>
+                            </div>
+                            <span class="trend-period">7-day trend</span>
+                        </div>
+                        <div class="metal-footer">
+                            <span class="last-updated">Updated: <span id="gold-update-time">--:--</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Silver Card -->
+                    <div class="metal-card silver-card">
+                        <div class="metal-header">
+                            <div class="metal-icon silver">
+                                <i class="fas fa-gem"></i>
+                            </div>
+                            <div class="metal-title">
+                                <h3>Silver</h3>
+                                <span class="mcx-badge">MCX</span>
+                            </div>
+                            <button class="refresh-btn" id="refresh-silver">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                        <div class="metal-prices">
+                            <div class="price-row">
+                                <span class="unit">Per 10g</span>
+                                <span class="price" id="silver-10g">₹875</span>
+                                <span class="change negative" id="silver-10g-change">-₹12 (-1.35%)</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="unit">Per 1kg</span>
+                                <span class="price" id="silver-1kg">₹87,500</span>
+                                <span class="change negative" id="silver-1kg-change">-₹1,200</span>
+                            </div>
+                        </div>
+                        <div class="metal-trend">
+                            <div class="trend-indicator negative">
+                                <i class="fas fa-arrow-trend-down"></i>
+                                <span>Bearish Trend</span>
+                            </div>
+                            <span class="trend-period">7-day trend</span>
+                        </div>
+                        <div class="metal-footer">
+                            <span class="last-updated">Updated: <span id="silver-update-time">--:--</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-section" id="charts">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-chart-candlestick"></i>
+                    Technical Charts
+                </h2>
+                <div class="charts-controls">
+                    <div class="timeframe-buttons">
+                        <button class="tf-btn active" data-tf="1D">1D</button>
+                        <button class="tf-btn" data-tf="1W">1W</button>
+                        <button class="tf-btn" data-tf="1M">1M</button>
+                    </div>
+                </div>
+                <div class="charts-grid">
+                    <!-- NIFTY Chart -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3><i class="fas fa-flag"></i> NIFTY 50</h3>
+                            <span class="chart-exchange">NSE</span>
+                        </div>
+                        <div class="tradingview-widget-container" id="nifty-chart">
+                            <div id="tradingview_nifty"></div>
+                        </div>
+                    </div>
+
+                    <!-- Bitcoin Chart -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3><i class="fab fa-bitcoin"></i> Bitcoin</h3>
+                            <span class="chart-exchange">CRYPTO</span>
+                        </div>
+                        <div class="tradingview-widget-container" id="btc-chart">
+                            <div id="tradingview_btc"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Airdrop Manager Section -->
+        <section class="airdrops-section" id="airdrops">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-parachute-box"></i>
+                    Crypto Airdrop Manager
+                </h2>
+
+                <!-- Add Airdrop Form -->
+                <div class="airdrop-form-container">
+                    <div class="form-header">
+                        <h3><i class="fas fa-plus-circle"></i> Add New Airdrop</h3>
+                        <button class="toggle-form-btn" id="toggle-form">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <form id="airdrop-form" class="airdrop-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="airdrop-name">Airdrop Name *</label>
+                                <input type="text" id="airdrop-name" placeholder="e.g., LayerZero" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="estimated-value">Estimated Value</label>
+                                <input type="text" id="estimated-value" placeholder="e.g., $500 - $2000">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="referral-link">Referral Link *</label>
+                                <input type="url" id="referral-link" placeholder="https://..." required>
+                            </div>
+                            <div class="form-group">
+                                <label for="days-remaining">Days Remaining</label>
+                                <input type="number" id="days-remaining" placeholder="30" min="0">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="airdrop-status">Status</label>
+                                <select id="airdrop-status">
+                                    <option value="NEW">NEW</option>
+                                    <option value="HOT">HOT</option>
+                                    <option value="ENDING SOON">ENDING SOON</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="airdrop-description">Description</label>
+                                <input type="text" id="airdrop-description" placeholder="Brief description...">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="preview-btn" id="preview-airdrop">
+                                <i class="fas fa-eye"></i> Preview
+                            </button>
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-plus"></i> Add Airdrop
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Preview Modal -->
+                <div class="modal" id="preview-modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Preview Airdrop</h3>
+                            <button class="close-modal" id="close-preview">&times;</button>
+                        </div>
+                        <div class="modal-body" id="preview-content">
+                            <!-- Preview will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Airdrop Grid -->
+                <div class="airdrop-grid" id="airdrop-grid">
+                    <!-- Airdrops will be populated by JavaScript -->
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="empty-airdrops">
+                    <i class="fas fa-parachute-box"></i>
+                    <h3>No Airdrops Yet</h3>
+                    <p>Add your first airdrop to start tracking!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notification Toast -->
+        <div class="toast-container" id="toast-container"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Mishra<span class="highlight">Trading</span></span>
+                    </div>
+                    <p>Your Premium Trading Companion</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#affiliates">Partners</a>
+                    <a href="#markets">Markets</a>
+                    <a href="#metals">Metals</a>
+                    <a href="#charts">Charts</a>
+                    <a href="#airdrops">Airdrops</a>
+                </div>
+                <div class="footer-disclaimer">
+                    <p><i class="fas fa-exclamation-triangle"></i> Disclaimer: Trading involves risk. This is for informational purposes only.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Mishra Trading. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TradingView Widget Script -->
+    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+
+    <!-- Main JavaScript -->
+    <script src="/app.js"></script>
+</body>
+</html>
